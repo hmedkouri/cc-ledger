@@ -4,7 +4,7 @@ A Claude Code status line backed by a persistent, per-request token ledger.
 
 [![CI](https://github.com/hmedkouri/cc-ledger/actions/workflows/ci.yml/badge.svg)](https://github.com/hmedkouri/cc-ledger/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/hmedkouri/cc-ledger)](https://github.com/hmedkouri/cc-ledger/releases)
-[![Rust 1.87+](https://img.shields.io/badge/rust-1.87%2B-orange.svg)](https://www.rust-lang.org)
+[![Rust 1.89+](https://img.shields.io/badge/rust-1.89%2B-orange.svg)](https://www.rust-lang.org)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
 [Install](#install) · [Status line](#the-status-line) · [Usage](#usage) ·
@@ -78,7 +78,7 @@ mkdir -p ~/.claude/bin && mv statusline cc-usage ~/.claude/bin/
 > xattr -d com.apple.quarantine ~/.claude/bin/statusline ~/.claude/bin/cc-usage
 > ```
 
-**From source.** Rust 1.87+; SQLite is bundled.
+**From source.** Rust 1.89+; SQLite is bundled.
 
 ```sh
 git clone https://github.com/hmedkouri/cc-ledger.git && cd cc-ledger

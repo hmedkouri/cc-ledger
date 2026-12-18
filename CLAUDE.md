@@ -49,3 +49,11 @@ by `jq` validation and a timestamped backup.
 If a writing version is ever built: `serde_json`'s default map sorts keys
 alphabetically on rewrite, so it needs the `preserve_order` feature or the
 user's settings come back reordered — a "harmless" surprise that costs trust.
+
+## 2026-12-18 — chrono advisories ignored, not fixed
+
+RUSTSEC-2026-0543/-0555 (chrono, chrono-tz unmaintained) are ignored in
+`deny.toml` to unblock CI; there is no safe upgrade and RustSec suggests jiff.
+The migration touches `src/bucket.rs` (invariant 5), so it ships as its own PR
+and removes the ignores. MSRV went 1.87 → 1.89 in the same change: rusqlite
+≥ 0.41 is the first to bundle SQLite patched for RUSTSEC-2026-0459.
