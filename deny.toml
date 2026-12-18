@@ -14,6 +14,13 @@
 [advisories]
 version = 2
 yanked = "deny"
+# Unmaintained, not vulnerable, and there is no safe upgrade. RustSec points at
+# jiff; that migration touches src/bucket.rs and gets its own PR. Remove these
+# entries when it lands. Added 2026-12-18.
+ignore = [
+    { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained; jiff migration pending" },
+    { id = "RUSTSEC-2026-0555", reason = "chrono-tz unmaintained (dev-only); jiff migration pending" },
+]
 
 [sources]
 unknown-registry = "deny"

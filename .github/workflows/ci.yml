@@ -36,13 +36,13 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - run: cargo test --release -- --nocapture
 
-  # The floor declared in Cargo.toml. Measured, not chosen: 1.86 fails on
-  # `unsigned_is_multiple_of` in src/render.rs.
+  # The floor declared in Cargo.toml. Set by rusqlite >= 0.41 (declares 1.89),
+  # the first release bundling SQLite patched for RUSTSEC-2026-0459.
   msrv:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@1.87
+      - uses: dtolnay/rust-toolchain@1.89
       - uses: Swatinem/rust-cache@v2
       - run: cargo check --all-targets
 
